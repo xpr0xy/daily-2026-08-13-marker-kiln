@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171611">
+  <title>Marker Kiln — chapter notes to FCPXML</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-product="marker-kiln">
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Marker Kiln home"><span>MK</span> marker kiln</a>
+    <p>chapter notes → final cut pro</p>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">podcast post-production utility</p>
+      <h1>turn rough chapter notes into timeline markers.</h1>
+      <p class="lede">Paste timestamped notes. Marker Kiln compiles a valid FCPXML project with chapter markers ready for Final Cut Pro.</p>
+    </section>
+
+    <section class="workbench" aria-label="Marker compiler">
+      <div class="input-panel">
+        <div class="panel-head"><h2>01 / notes</h2><button id="load-fixture" type="button">load fixture</button></div>
+        <label for="notes">One marker per line: <code>MM:SS title</code> or <code>HH:MM:SS title</code></label>
+        <textarea id="notes" spellcheck="false" aria-describedby="input-help">00:00 Cold open
+01:24 Why tiny tools win
+04:18 The automation trap
+08:42 A better release loop
+12:05 Closing notes</textarea>
+        <p id="input-help" class="hint">Blank lines are ignored. Timestamps must increase.</p>
+        <div class="controls">
+          <label for="fps">project frame rate
+            <select id="fps">
+              <option value="24">24 fps</option>
+              <option value="25">25 fps</option>
+              <option value="30" selected>30 fps</option>
+            </select>
+          </label>
+          <label for="offset">timeline offset
+            <input id="offset" value="01:00:00:00" inputmode="numeric" pattern="[0-9]{2}:[0-9]{2}:[0-9]{2}:[0-9]{2}">
+          </label>
+        </div>
+      </div>
+
+      <div class="output-panel">
+        <div class="panel-head"><h2>02 / compiled markers</h2><span id="status" role="status" aria-live="polite"></span></div>
+        <ol id="markers" class="markers"></ol>
+        <div id="empty" class="empty" hidden>add timestamped notes to compile a marker project.</div>
+        <div id="error" class="error" role="alert" hidden></div>
+        <div class="export-row">
+          <div><strong id="count">0 markers</strong><span id="duration">00:00 span</span></div>
+          <button id="export" class="primary" type="button">export .fcpxml</button>
+        </div>
+      </div>
+    </section>
+    <section class="how"><p>Import in Final Cut Pro via <strong>File → Import → XML</strong>. The exported project contains one connected chapter marker per note.</p></section>
+  </main>
+  <footer><span>local-only browser tool</span><span>marker kiln / 2026</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
